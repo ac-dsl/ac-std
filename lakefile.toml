@@ -1,0 +1,16 @@
+name = "ACStd"
+version = "0.1.0"
+defaultTargets = ["ACStd"]
+lintDriver = "batteries/runLinter"
+
+# Local development: share ac-core's built dependencies (Mathlib) instead of rebuilding them.
+packagesDir = "../ac-core/.lake/packages"
+
+# Standard model-generic resources and blocking converters for the AC DSL.
+# Written once over an abstract model `C`, instantiated in KlPMF, QSys, or any future model.
+[[require]]
+name = "ACLang"
+path = "../ac-lang"
+
+[[lean_lib]]
+name = "ACStd"
