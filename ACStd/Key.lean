@@ -52,18 +52,7 @@ structure KeyFlags where
   newGetB   : Bool        := false
   deriving DecidableEq
 
-/-- Equivalence of `KeyFlags` with a tuple of `Bool` and `Option Bool`, so every model holds it. -/
-def KeyFlags.equivTuple :
-    KeyFlags ≃ Bool × Bool × Option Bool × Option Bool × Bool × Bool × Bool × Bool where
-  toFun f := (f.startedA, f.startedB, f.forA, f.forB, f.newStartA, f.newGetA, f.newStartB, f.newGetB)
-  invFun p :=
-    { startedA := p.1, startedB := p.2.1, forA := p.2.2.1, forB := p.2.2.2.1,
-      newStartA := p.2.2.2.2.1, newGetA := p.2.2.2.2.2.1, newStartB := p.2.2.2.2.2.2.1,
-      newGetB := p.2.2.2.2.2.2.2 }
-  left_inv f := by cases f; rfl
-  right_inv p := by rcases p with ⟨_, _, _, _, _, _, _, _⟩; rfl
-
-instance : CanHold C KeyFlags := CanHold.ofEquiv KeyFlags.equivTuple.symm
+derive_can_hold KeyFlags
 
 namespace KeyFlags
 
@@ -154,19 +143,7 @@ structure ReleaseState where
   toBob       : Bool := false
   deriving DecidableEq
 
-/-- Equivalence of `ReleaseState` with a 9-tuple of `Bool`s, so every model can hold it. -/
-def ReleaseState.equivTuple :
-    ReleaseState ≃ Bool × Bool × Bool × Bool × Bool × Bool × Bool × Bool × Bool where
-  toFun s := (s.aliceSent, s.arrived, s.bobMeasured, s.baDone, s.answered, s.abDone, s.judged,
-    s.toAlice, s.toBob)
-  invFun p :=
-    { aliceSent := p.1, arrived := p.2.1, bobMeasured := p.2.2.1, baDone := p.2.2.2.1,
-      answered := p.2.2.2.2.1, abDone := p.2.2.2.2.2.1, judged := p.2.2.2.2.2.2.1,
-      toAlice := p.2.2.2.2.2.2.2.1, toBob := p.2.2.2.2.2.2.2.2 }
-  left_inv s := by cases s; rfl
-  right_inv p := by rcases p with ⟨_, _, _, _, _, _, _, _, _⟩; rfl
-
-instance : CanHold C ReleaseState := CanHold.ofEquiv ReleaseState.equivTuple.symm
+derive_can_hold ReleaseState
 
 /-- One benign `Flush` round: advance delivery flags from `(sA, gA, sB, gB)` and report whether
 to fire `E.ToBob true` and `E.ToAlice true`. -/
